@@ -27,9 +27,15 @@ class EntryTests(unittest.TestCase):
         self.assertGreater(main.weighted_score(ranked[0]), main.weighted_score(ranked[1]))
 
     def test_winner_has_explicit_stop_and_chat_specific_image(self):
+        # Revision: the round-1 typing-dots observation placed
+        # 1971/4090.  The winner must carry a real end mechanism and
+        # avoid the saturated median families (typing dots, grandma,
+        # snacks, adjourned, hosts, read-aloud).
         text = main.winner().lower()
-        self.assertIn("typing", text)
-        self.assertTrue(any(word in text for word in ("stand down", "adjourned", "timeout", "pause")))
+        self.assertIn("closed", text)
+        for saturated in ("typing dots", "grandma", "snack",
+                          "adjourned", "stand down", "hosts"):
+            self.assertNotIn(saturated, text)
 
     def test_no_crowded_filler_or_judge_address(self):
         text = main.winner().lower()
